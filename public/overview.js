@@ -136,7 +136,9 @@
     $('year').replaceChildren(...years.map(y=>new Option(y,y)));$('year').value=years.includes(oldYear)?oldYear:years[0];setMonths(oldMonth);
     $('overview').hidden=false;$('status').textContent='';
     const format=s=>new Intl.DateTimeFormat('en-AU',{dateStyle:'medium',timeStyle:'short',timeZone:'Australia/Sydney'}).format(new Date(s));
-    $('updated').textContent='Updated '+format(data.generatedAt);
+    const publishedAt = meta.builtAt || data.generatedAt;
+    $('updated').dateTime = publishedAt;
+    $('updated').textContent = 'Last update · ' + format(publishedAt) + ' (Sydney)';
     $('source-dates').textContent=`Issues: ${format(data.generatedAt)}. Firebase approval status: ${format(data.ticketSourceModifiedAt)}. Updated after the warranty 5pm job completes. Missing approval status is not counted as unapproved.`;
     $('production-note').textContent='Produced: Green SAP production dates have not been connected to this dashboard. The 60-day population and percentage cannot yet be calculated.';
     render();requestAnimationFrame(()=>document.documentElement.dataset.overviewReadyMs=performance.now().toFixed(1));

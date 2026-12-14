@@ -77,7 +77,12 @@ body.overview-page .site-nav.with-level-switch{grid-template-columns:max-content
 .overview-page .position-usage-item .classification-count{justify-self:start;font-size:22px;color:#714526}
 @media(max-width:700px){.source-usage-grid{grid-template-columns:1fr}.position-usage{border-left:0;padding-left:0}}
 .overview-footer{display:flex;align-items:center;gap:14px;flex:none;font-size:10px;color:#556e7f;min-height:24px}
-.overview-footer #updated{margin-left:auto}
+.overview-footer{padding-bottom:40px;justify-content:flex-end}
+.overview-footer #updated{
+  position:fixed;right:12px;bottom:max(8px,env(safe-area-inset-bottom));z-index:5;
+  background:#fff;border:1px solid #cbd9e2;border-radius:5px;padding:5px 9px;
+  color:#304e61;font-size:12px;line-height:1.4;pointer-events:none;
+}
 .overview-footer button{font-size:10px;padding:4px 7px;background:transparent;border-color:#cbd9e2}
 #definitions p{font-size:13px;line-height:1.6}
 @media(min-width:1100px) and (min-height:650px){
